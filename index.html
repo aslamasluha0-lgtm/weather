@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkyFlow // Weather Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>SkyFlow</h1>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">Dark Mode</button>
+    </header>
+
+    <div class="search-box">
+      <input type="text" id="searchInput" class="search-input" placeholder="Search for a city (e.g., London, Tokyo)..." autocomplete="off">
+    </div>
+
+    <div id="errorBanner" class="error-banner"></div>
+    <div id="loadingSpinner" class="spinner"></div>
+
+    <main class="main-grid">
+
+      <section class="weather-display-pane" id="weatherDisplayPane">
+        <div class="card" id="currentWeatherCard">
+          <div class="weather-header">
+            <div>
+              <h2 class="city-name" id="cityName">---</h2>
+              <div class="weather-desc" id="weatherDesc">---</div>
+            </div>
+            <button id="addFavBtn" class="fav-btn">★ Add Favorite</button>
+          </div>
+          
+          <div class="temp-big" id="currentTemp">--°C</div>
+
+          <div class="weather-details">
+            <div class="detail-item"><span class="detail-label">Feels Like</span><span class="detail-value" id="feelsLike">--°C</span></div>
+            <div class="detail-item"><span class="detail-label">Humidity</span><span class="detail-value" id="humidity">--%</span></div>
+            <div class="detail-item"><span class="detail-label">Wind Speed</span><span class="detail-value" id="windSpeed">-- m/s</span></div>
+          </div>
+        </div>
+
+        <div class="card" id="forecastCard" style="margin-top: 1.5rem;">
+          <h3 class="card-title">5-Day Forecast</h3>
+          <div class="forecast-container" id="forecastContainer">
+
+          </div>
+        </div>
+      </section>
+
+
+      <aside class="favorites-pane">
+        <div class="card">
+          <h3 class="card-title">Favorite Cities</h3>
+          <ul class="fav-list" id="favList">
+
+          </ul>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
